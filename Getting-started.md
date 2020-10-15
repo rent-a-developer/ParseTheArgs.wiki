@@ -20,7 +20,7 @@ using System;
 
 namespace Ping
 {
-    public class PingArguments
+    public class PingOptions
     {
         public String Host { get; set; }
         public Boolean ResolveAddressToHost { get; set; }
@@ -69,7 +69,7 @@ namespace Ping
                 .Banner("Ping tool. Lets you check if a host is alive.");
 
             var defaultCommand = parser.Setup
-                .DefaultCommand<PingArguments>()
+                .DefaultCommand<PingOptions>()
                 .ExampleUsage(@"Ping --host www.google.de --noend --forceV6");
 
             defaultCommand
@@ -119,7 +119,7 @@ namespace Ping
                 .Banner("Ping tool. Lets you check if a host is alive.");
 
             var defaultCommand = parser.Setup
-                .DefaultCommand<PingArguments>()
+                .DefaultCommand<PingOptions>()
                 .ExampleUsage(@"Ping --host www.google.de --noend --forceV6");
 
             defaultCommand
@@ -150,10 +150,10 @@ namespace Ping
 
             var parseResult = parser.Parse(args);
 
-            parseResult.CommandHandler((PingArguments arguments) =>
+            parseResult.CommandHandler((PingOptions options) =>
                 {
                     var ping = new System.Net.NetworkInformation.Ping();
-                    ping.Send(arguments.Host);
+                    ping.Send(options.Host);
                     return 0;
                 }
             );
