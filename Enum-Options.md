@@ -5,7 +5,7 @@
 
 # Basic Setup
 
-You can use an enum as the data type for an argument.
+You can use an enum as the data type for an option.
 
 First declare your enum:
 ```csharp
@@ -17,19 +17,19 @@ public enum LogLevel
 }
 ```
 
-Then use your enum in your arguments class:
+Then use your enum in your options class:
 ```csharp
-public class PingArguments
+public class PingOptions
 {
     public String Host { get; set; }
     public LogLevel LogLevel { get; set; }
 }
 ```
 
-Then setup your argument:
+Then setup your option:
 ```csharp
 command
-    .Argument(a => a.LogLevel)
+    .Option(a => a.LogLevel)
     .Name("verbosity")
     .Help("Controls how much information is logged.");
 ```
@@ -42,7 +42,7 @@ Ping tool. Lets you check if a host is alive.
 
 Ping [--host value] [--verbosity value]
 
-Arguments:
+Options:
 --host [value]      (Required) The hostname or IP address of the host to ping.
 --verbosity [value] (Optional) Controls how much information is logged. Possible values: Debug, Warn, Info.
 ```
@@ -52,7 +52,7 @@ You can set a help text for each individual enum member:
 
 ```csharp
 command
-    .Argument(a => a.LogLevel)
+    .Option(a => a.LogLevel)
     .Name("verbosity")
     .Help("Controls how much information is logged.")
     .OptionHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
@@ -66,7 +66,7 @@ Ping tool. Lets you check if a host is alive.
 
 Ping [--host value] [--verbosity value]
 
-Arguments:
+Options:
 --host [value]      (Required) The hostname or IP address of the host to ping.
 --verbosity [value] (Optional) Controls how much information is logged. Possible values: Debug, Info, Warn.
                                Debug: Information for debugging purposes will be logged.

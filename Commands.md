@@ -5,7 +5,7 @@
 
 # Default Command
 
-If you just need a couple of arguments for your program, you can define the default command:
+If you just need a couple of options for your program, you can define the default command:
 ```csharp
 var parser = new Parser();
 

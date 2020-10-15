@@ -1,13 +1,13 @@
 # Overview
 * [Basic Setup](#basic-setup)
 
-You can define your own rules for when an argument is considered valid by implementing a validator.  
+You can define your own rules for when an option is considered valid by implementing a validator.  
 You can do this individually for each command (including the default command).
 
 # Basic Setup
-First declare a class for your arguments:
+First declare a class for your options:
 ```csharp
-public class CopyFileArguments
+public class CopyFileOptions
 {
     public String From { get; set; }
     public String To { get; set; }
@@ -15,20 +15,20 @@ public class CopyFileArguments
 }
 ```
 
-Then setup your arguments:
+Then setup your options:
 ```csharp
 command
-    .Argument(a => a.From)
+    .Option(a => a.From)
     .Name("from")
     .IsRequired();
 
 command
-    .Argument(a => a.To)
+    .Option(a => a.To)
     .Name("to")
     .IsRequired();
 
 command
-    .Argument(a => a.Override)
+    .Option(a => a.Override)
     .Name("override");
 ```
 
@@ -37,21 +37,21 @@ Then setup a validator for your command:
 command
     .Validate(context =>
     {
-        if (!File.Exists(context.CommandArguments.From))
+        if (!File.Exists(context.CommandOptions.From))
         {
             context.AddError(
-                new InvalidArgumentError(
-                    context.GetArgumentName(a => a.From),
+                new InvalidOptionError(
+                    context.GetOptionName(a => a.From),
                     "The specified file does not exist."
                 )
             );
         }
 
-        if (File.Exists(context.CommandArguments.To) && !context.CommandArguments.Override)
+        if (File.Exists(context.CommandOptions.To) && !context.CommandOptions.Override)
         {
             context.AddError(
-                new InvalidArgumentError(
-                    context.GetArgumentName(a => a.To),
+                new InvalidOptionError(
+                    context.GetOptionName(a => a.To),
                     "The specified file already exists. To override the file use the --override option."
                 )
             );

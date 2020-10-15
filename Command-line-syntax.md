@@ -14,7 +14,7 @@ command
    .Option(a => a.SearchEngineQuery)
    .Name("search");
 ```
-In this case the argument can be called with "--search 'What is life'".
+In this case the option can be called with "--search 'What is life'".
 
 # Calling Help
 _Example help screens are taken from the ParseTheArgs.Demo project._
@@ -28,7 +28,7 @@ Toolbox [--website value] [--search value]
 
 Downloads and shows a website on the console and performs a search engine search.
 
-Arguments:
+Options:
 --website [value] (Optional) The HTTP address of a website to download an show.
 --search [value]  (Optional) A search query to ask a search engine.
 
@@ -59,7 +59,7 @@ Toolbox [--website value] [--search value]
 
 Downloads and shows a website on the console and performs a search engine search.
 
-Arguments:
+Options:
 --website [value] (Optional) The HTTP address of a website to download an show.
 --search [value]  (Optional) A search query to ask a search engine.
 
@@ -90,11 +90,11 @@ Toolbox date [--date value] [--offset value] [--utc] [--differenceTo value]
 
 Displays a date and time and optionally calculates the difference to another date and time.
 
-Arguments:
+Options:
 --date [value]         (Optional) The date and time to display. If not specified the current system date and time are used.
 --offset [value]       (Optional) Offsets the date and time by the specified duration before displaying it. Format is HH:MM:SS.
 --utc                  (Optional) Converts the date and time to UTC before displaying it.
---differenceTo [value] (Optional) If specified the difference between the first date (argument --date) and this date is displayed.
+--differenceTo [value] (Optional) If specified the difference between the first date (option --date) and this date is displayed.
 
 Example usage:
 Toolbox getDate

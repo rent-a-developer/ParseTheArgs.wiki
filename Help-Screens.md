@@ -4,8 +4,8 @@
 * [Banner](#banner)
 * [Command Help](#command-help)
 * [Example Usage](#example-usage)
-* [Argument Help](#argument-help)
-* [Enum Argument Help](#enum-argument-help)
+* [Option Help](#option-help)
+* [Enum Option Help](#enum-option-help)
 * [Error Screen](#error-screen)
 * [Disable Help/Error Screens](#disable-helperror-screens)
 * [Redirect Help/Error Screens](#redirect-helperror-screens)
@@ -24,7 +24,7 @@ using ParseTheArgs;
 
 namespace Ping
 {
-    public class PingArguments
+    public class PingOptions
     {
         public String Host { get; set; }
         public Boolean ResolveAddressToHost { get; set; }
@@ -48,40 +48,40 @@ namespace Ping
             var parser = new Parser();
 
             var defaultCommand = parser.Setup
-                .DefaultCommand<PingArguments>();
+                .DefaultCommand<PingOptions>();
 
             defaultCommand
-                .Argument(a => a.Host)
+                .Option(a => a.Host)
                 .Name("host")
                 .IsRequired();
 
             defaultCommand
-                .Argument(a => a.ResolveAddressToHost)
+                .Option(a => a.ResolveAddressToHost)
                 .Name("resolve");
 
             defaultCommand
-                .Argument(a => a.PingEndless)
+                .Option(a => a.PingEndless)
                 .Name("noend");
 
             defaultCommand
-                .Argument(a => a.ForceIPV4)
+                .Option(a => a.ForceIPV4)
                 .Name("forceV4");
 
             defaultCommand
-                .Argument(a => a.ForceIPV6)
+                .Option(a => a.ForceIPV6)
                 .Name("forceV6");
 
             defaultCommand
-                .Argument(a => a.LogLevel)
+                .Option(a => a.LogLevel)
                 .Name("verbosity");
 
             var parseResult = parser.Parse(args);
 
             parseResult.Handle(
-                (PingArguments arguments) =>
+                (PingOptions options) =>
                 {
                     var ping = new System.Net.NetworkInformation.Ping();
-                    ping.Send(arguments.Host);
+                    ping.Send(options.Host);
                 }
             );
         }
@@ -93,7 +93,7 @@ When the user calls your program without any arguments (or with the "help" comma
 ```
 Ping [--host value] [--resolve] [--noend] [--forceV4] [--forceV6] [--verbosity value]
 
-Arguments:
+Options:
 --host [value]      (Required)
 --resolve           (Optional)
 --noend             (Optional)
@@ -105,7 +105,7 @@ Ping help
 Prints this help screen.
 ```
 
-Of course this is not very helpful yet, because we haven't defined help texts for our arguments yet.
+Of course this is not very helpful yet, because we haven't defined help texts for our options yet.
 
 # Defining Help Texts
 
@@ -119,38 +119,38 @@ parser.Setup
     .Banner("Ping tool. Lets you check if a host is alive.");
 
 var defaultCommand = parser.Setup
-    .DefaultCommand<PingArguments>()
+    .DefaultCommand<PingOptions>()
     .Help("Checks if a host is alive.")
     .ExampleUsage(@"Ping --host www.google.de --noend --forceV6");
 
 defaultCommand
-    .Argument(a => a.Host)
+    .Option(a => a.Host)
     .Name("host")
     .Help("The hostname or IP address of the host to ping.")
     .IsRequired();
 
 defaultCommand
-    .Argument(a => a.ResolveAddressToHost)
+    .Option(a => a.ResolveAddressToHost)
     .Name("resolve")
     .Help("Resolve IP addresses to host names.");
 
 defaultCommand
-    .Argument(a => a.PingEndless)
+    .Option(a => a.PingEndless)
     .Name("noend")
     .Help("Ping the specified host until stopped.");
 
 defaultCommand
-    .Argument(a => a.ForceIPV4)
+    .Option(a => a.ForceIPV4)
     .Name("forceV4")
     .Help("Force using IPv4");
 
 defaultCommand
-    .Argument(a => a.ForceIPV6)
+    .Option(a => a.ForceIPV6)
     .Name("forceV6")
     .Help("Force using IPv6");
 
 defaultCommand
-    .Argument(a => a.LogLevel)
+    .Option(a => a.LogLevel)
     .Name("verbosity")
     .Help("Controls how much information is logged.")
     .OptionHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
@@ -167,7 +167,7 @@ Ping [--host value] [--resolve] [--noend] [--forceV4] [--forceV6] [--verbosity v
 
 Check if a host is alive.
 
-Arguments:
+Options:
 --host [value]      (Required) The hostname or IP address of the host to ping.
 --resolve           (Optional) Resolve IP addresses to host names.
 --noend             (Optional) Ping the specified host until stopped.
@@ -202,13 +202,13 @@ For each command you can set a help text, telling the user what the command does
 
 ```csharp
 var defaultCommand = parser.Setup
-    .DefaultCommand<PingArguments>()
+    .DefaultCommand<PingOptions>()
     .Help("Check if a host is alive.");
 ```
 
 ```csharp
 var copyFileCommand = parser.Setup
-    .Command<CopyFileArguments>()
+    .Command<CopyFileOptions>()
     .Help("Copy a file from one place to another.");
 ```
 
@@ -217,33 +217,33 @@ For each command (including the default command) you can set a example usage com
 
 ```csharp
 var defaultCommand = parser.Setup
-    .DefaultCommand<PingArguments>()
+    .DefaultCommand<PingOptions>()
     .ExampleUsage(@"Ping --host www.google.de --noend --forceV6");
 ```
 
 ```csharp
 var copyFileCommand = parser.Setup
-    .Command<CopyFileArguments>()
+    .Command<CopyFileOptions>()
     .ExampleUsage(@"FileTool copy --from C:\cat.txt --to C:\dog.txt");
 ```
 
-# Argument Help
-For each argument you can set a help text, telling the user what the argument does.
+# Option Help
+For each option you can set a help text, telling the user what the option does.
 
 ```csharp
 command
-    .Argument(a => a.Host)
+    .Option(a => a.Host)
     .Name("host")
     .Help("The hostname or IP address of the host to ping.")
 ```
 
-# Enum Argument Help
+# Enum Option Help
 
-For enum arguments you can set a help text for each individual enum member:
+For enum options you can set a help text for each individual enum member:
 
 ```csharp
 command
-    .Argument(a => a.LogLevel)
+    .Option(a => a.LogLevel)
     .Name("verbosity")
     .Help("Controls how much information is logged.")
     .OptionHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
@@ -253,14 +253,14 @@ command
 
 # Error Screen
 
-In case something is wrong with the arguments (e.g. a required argument is missing) an error screen is shown automatically:
+In case something is wrong with the options (e.g. a required option is missing) an error screen is shown automatically:
 
 ```
 > Ping --resolve --noend
 Ping tool. Lets you check if a host is alive.
 
-Invalid or missing argument(s):
-- The argument --host is missing.
+Invalid or missing option(s):
+- The option --host is missing.
 
 Try the following command to get help:
 Ping help

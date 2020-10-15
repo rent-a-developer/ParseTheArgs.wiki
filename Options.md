@@ -1,22 +1,22 @@
 # Overview
 * [Basic Setup](#basic-setup)
-* [Argument Data Types](#argument-data-types)
-* [Name and Short Name](#name-and-short-name)
+* [Option Data Types](#option-data-types)
+* [Name](#name)
 * [Help](#help)
-* [Mandatory Arguments](#mandatory-arguments)
+* [Mandatory Options](#mandatory-options)
 * [Default Value](#default-value)
-* [DateTime Arguments](#datetime-arguments)
-* [Decimal Arguments](#decimal-arguments)
-* [Enum Arguments](#enum-arguments)
-* [Guid Arguments](#guid-arguments)
-* [Int64 Arguments](#int64-arguments)
-* [TimeSpan Arguments](#timespan-arguments)
+* [DateTime Options](#datetime-options)
+* [Decimal Options](#decimal-options)
+* [Enum Options](#enum-options)
+* [Guid Options](#guid-options)
+* [Int64 Options](#int64-options)
+* [TimeSpan Options](#timespan-options)
 
 # Basic Setup
 
-First declare a class for your arguments:
+First declare a class for your options:
 ```csharp
-public class PingArguments
+public class PingOptions
 {
     public String Host { get; set; }
     public Boolean ResolveAddressToHost { get; set; }
@@ -26,7 +26,7 @@ public class PingArguments
 }
 ```
 
-Then setup your arguments:
+Then setup your options:
 ```csharp
 var parser = new Parser();
 
@@ -35,40 +35,40 @@ parser.Setup
     .Banner("Ping tool. Lets you check if a host is alive.");
 
 var defaultCommand = parser.Setup
-    .DefaultCommand<PingArguments>()
+    .DefaultCommand<PingOptions>()
     .ExampleUsage(@"Ping --host www.google.de --noend --forceV6");
 
 defaultCommand
-    .Argument(a => a.Host)
+    .Option(a => a.Host)
     .Name("host")
     .Help("The hostname or IP address of the host to ping.")
     .IsRequired();
 
 defaultCommand
-    .Argument(a => a.ResolveAddressToHost)
+    .Option(a => a.ResolveAddressToHost)
     .Name("resolve")
     .Help("Resolve IP addresses to host names.");
 
 defaultCommand
-    .Argument(a => a.PingEndless)
+    .Option(a => a.PingEndless)
     .Name("noend")
     .Help("Ping the specified host until stopped.");
 
 defaultCommand
-    .Argument(a => a.ForceIPV4)
+    .Option(a => a.ForceIPV4)
     .Name("forceV4")
     .Help("Force using IPv4");
 
 defaultCommand
-    .Argument(a => a.ForceIPV6)
+    .Option(a => a.ForceIPV6)
     .Name("forceV6")
     .Help("Force using IPv6");
 ```
 
-# Argument Data Types
+# Option Data Types
 
-ParseTheArgs supports the following .NET primitives for arguments:
-* Boolean (for switch arguments)
+ParseTheArgs supports the following .NET primitives for options:
+* Boolean (for switch options)
 * DateTime
 * Decimal
 * Enums
@@ -77,61 +77,60 @@ ParseTheArgs supports the following .NET primitives for arguments:
 * String
 * TimeSpan
 
-# Name and Short Name
+# Name
 
-You can give an argument a name (e.g. "host") and (optionally) a short name (e.g. 'h'):
+You can give an option a name (e.g. "host"):
 
 ```csharp
 command
-    .Argument(a => a.Host)
+    .Option(a => a.Host)
     .Name("host")
-    .ShortName('h')
 ```
 
-On the command line this argument can be called like this ```> Ping --host www.microsoft.com``` or like this ```> Ping -h www.microsoft.com```.
+On the command line this option can be called like this ```> Ping --host www.microsoft.com```.
 
 # Help
 
-You can set a help text for each argument:
+You can set a help text for each option:
 ```csharp
 command
-    .Argument(a => a.Host)
+    .Option(a => a.Host)
     .Name("host")
     .Help("The hostname or IP address of the host to ping.");
 ```
 
 This help text will then be shown in the help screens.
 
-# Mandatory Arguments
+# Mandatory Options
 
-When an argument is mandatory you can mark it as required:
+When an option is mandatory you can mark it as required:
 ```csharp
 command
-    .Argument(a => a.Host)
+    .Option(a => a.Host)
     .Name("host")
     .IsRequired();
 ```
 
-In case the argument is not supplied on the command line the error screen will be shown automatically.
+In case the option is not supplied on the command line the error screen will be shown automatically.
 
 # Default Value
 
-You can also set a default value for an argument:
+You can also set a default value for an option:
 ```csharp
 command
-    .Argument(a => a.Host)
+    .Option(a => a.Host)
     .Name("host")
     .DefaultValue("www.microsoft.com");
 ```
 
-In case the argument is not supplied on the command line the specified default value will be taken.
+In case the option is not supplied on the command line the specified default value will be taken.
 
-# DateTime Arguments
+# DateTime Options
 
-For DateTime arguments you can specify the accepted format, a format provider (a culture) and a DateTimeStyles, just as you can when calling [DateTime.ParseExact](https://docs.microsoft.com/en-us/dotnet/api/system.datetime.parseexact#System_DateTime_ParseExact_System_String_System_String_System_IFormatProvider_System_Globalization_DateTimeStyles_):
+For DateTime options you can specify the accepted format, a format provider (a culture) and a DateTimeStyles, just as you can when calling [DateTime.ParseExact](https://docs.microsoft.com/en-us/dotnet/api/system.datetime.parseexact#System_DateTime_ParseExact_System_String_System_String_System_IFormatProvider_System_Globalization_DateTimeStyles_):
 ```csharp
 command
-    .Argument(a => a.Date)
+    .Option(a => a.Date)
     .Name("date")
     .Format("ddd dd MMM yyyy h:mm")
     .FormatProvider(new CultureInfo("en-US"))
@@ -140,11 +139,11 @@ command
 
 If you do not sepcify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
 
-# Decimal Arguments
-For Decimal arguments you can specify a format provider (a culture) and a NumberStyles, just as you can when calling [Decimal.Parse](https://docs.microsoft.com/en-us/dotnet/api/system.decimal.parse#System_Decimal_Parse_System_String_System_Globalization_NumberStyles_System_IFormatProvider_):
+# Decimal Options
+For Decimal options you can specify a format provider (a culture) and a NumberStyles, just as you can when calling [Decimal.Parse](https://docs.microsoft.com/en-us/dotnet/api/system.decimal.parse#System_Decimal_Parse_System_String_System_Globalization_NumberStyles_System_IFormatProvider_):
 ```csharp
 command
-    .Argument(a => a.Decimal)
+    .Option(a => a.Decimal)
     .Name("decimal")
     .FormatProvider(new CultureInfo("en-US"))
     .Styles(NumberStyles.AllowThousands);
@@ -152,26 +151,26 @@ command
 
 If you do not sepcify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
 
-# Enum Arguments
+# Enum Options
 
-See [Enum Arguments](Enum-arguments).
+See [Enum Options](Enum-options).
 
-# Guid Arguments
-For Guid arguments you can specify the accepted format, just as you can when calling [Guid.ParseExact](https://docs.microsoft.com/en-us/dotnet/api/system.guid.parseexact#System_Guid_ParseExact_System_String_System_String_):
+# Guid Options
+For Guid options you can specify the accepted format, just as you can when calling [Guid.ParseExact](https://docs.microsoft.com/en-us/dotnet/api/system.guid.parseexact#System_Guid_ParseExact_System_String_System_String_):
 ```csharp
 command
-    .Argument(a => a.Guid)
+    .Option(a => a.Guid)
     .Name("guid")
     .Format("B");
 ```
 
 If you do not sepcify the format the default formats (like Guid.Parse accepts) are accepted.
 
-# Int64 Arguments
-For Int64 arguments you can specify a format provider (a culture) and a NumberStyles, just as you can when calling [Int64.Parse](https://docs.microsoft.com/en-us/dotnet/api/system.int64.parse#System_Int64_Parse_System_String_System_Globalization_NumberStyles_System_IFormatProvider_):
+# Int64 Options
+For Int64 options you can specify a format provider (a culture) and a NumberStyles, just as you can when calling [Int64.Parse](https://docs.microsoft.com/en-us/dotnet/api/system.int64.parse#System_Int64_Parse_System_String_System_Globalization_NumberStyles_System_IFormatProvider_):
 ```csharp
 command
-    .Argument(a => a.Int64)
+    .Option(a => a.Int64)
     .Name("int64")
     .FormatProvider(new CultureInfo("en-US"))
     .Styles(NumberStyles.AllowThousands);
@@ -180,12 +179,12 @@ command
 If you do not sepcify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
 
 
-# TimeSpan Arguments
+# TimeSpan Options
 
-For TimeSpan arguments you can specify the accepted format, a format provider (a culture) and a TimeSpanStyles, just as you can when calling [TimeSpan.ParseExact](https://docs.microsoft.com/en-us/dotnet/api/system.timespan.parseexact#System_TimeSpan_ParseExact_System_String_System_String_System_IFormatProvider_System_Globalization_TimeSpanStyles_):
+For TimeSpan options you can specify the accepted format, a format provider (a culture) and a TimeSpanStyles, just as you can when calling [TimeSpan.ParseExact](https://docs.microsoft.com/en-us/dotnet/api/system.timespan.parseexact#System_TimeSpan_ParseExact_System_String_System_String_System_IFormatProvider_System_Globalization_TimeSpanStyles_):
 ```csharp
 command
-    .Argument(a => a.TimeSpan)
+    .Option(a => a.TimeSpan)
     .Name("timeSpan")
     .Format("h\\:mm")
     .FormatProvider(new CultureInfo("en-US"))
