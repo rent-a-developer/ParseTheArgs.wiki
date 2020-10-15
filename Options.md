@@ -84,7 +84,7 @@ You can give an option a name (e.g. "host"):
 ```csharp
 command
     .Option(a => a.Host)
-    .Name("host")
+    .Name("host");
 ```
 
 On the command line this option can be called like this ```> Ping --host www.microsoft.com```.
@@ -137,7 +137,7 @@ command
     .Styles(DateTimeStyles.AssumeUniversal);
 ```
 
-If you do not sepcify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
+If you do not specify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
 
 # Decimal Options
 For Decimal options you can specify a format provider (a culture) and a NumberStyles, just as you can when calling [Decimal.Parse](https://docs.microsoft.com/en-us/dotnet/api/system.decimal.parse#System_Decimal_Parse_System_String_System_Globalization_NumberStyles_System_IFormatProvider_):
@@ -149,7 +149,7 @@ command
     .Styles(NumberStyles.AllowThousands);
 ```
 
-If you do not sepcify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
+If you do not specify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
 
 # Enum Options
 
@@ -176,7 +176,7 @@ command
     .Styles(NumberStyles.AllowThousands);
 ```
 
-If you do not sepcify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
+If you do not specify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
 
 
 # TimeSpan Options
@@ -191,4 +191,4 @@ command
     .Styles(TimeSpanStyles.AssumeNegative);
 ```
 
-If you do not sepcify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.
+If you do not specify them then default settings for the current culture (CultureInfo.CurrentCulture) will be taken.

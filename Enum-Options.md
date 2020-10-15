@@ -48,16 +48,16 @@ Options:
 ```
 
 # Help for Enum Members
-You can set a help text for each individual enum member:
+You can set a help text for each individual enum value:
 
 ```csharp
 command
     .Option(a => a.LogLevel)
     .Name("verbosity")
     .Help("Controls how much information is logged.")
-    .OptionHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
-    .OptionHelp(LogLevel.Info, "Informational messages will be logged.")
-    .OptionHelp(LogLevel.Warn, "Only warnings will be logged.");
+    .EnumValueHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
+    .EnumValueHelp(LogLevel.Info, "Informational messages will be logged.")
+    .EnumValueHelp(LogLevel.Warn, "Only warnings will be logged.");
 ```
 
 These help texts will appear on the help screens:

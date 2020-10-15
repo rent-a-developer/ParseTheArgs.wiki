@@ -15,9 +15,13 @@ First define an extension method for the setup of the option:
 ```csharp
 public static class CommandSetupExtensions
 {
-    public static FileInfoOptionSetup<TCommandOptions> Option<TCommandOptions>(this CommandSetup<TCommandOptions> commandSetup, Expression<Func<TCommandOptions, FileInfo>> propertyExpression) where TCommandOptions : new()
+    public static FileInfoOptionSetup<TCommandOptions> Option<TCommandOptions>(this CommandSetup<TCommandOptions> commandSetup, Expression<Func<TCommandOptions, FileInfo>> propertyExpression)
+        where TCommandOptions : class, new()
     {
-        return new FileInfoOptionSetup<TCommandOptions>(commandSetup.CommandParser, propertyExpression);
+        var targetProperty = ExpressionHelper.GetPropertyFromPropertyExpression(propertyExpression);
+        var optionParser = commandSetup.CommandParser.GetOrCreateOptionParser<FileInfoOptionParser>(targetProperty);
+
+        return new FileInfoOptionSetup<TCommandOptions>(commandSetup.CommandParser, optionParser);
     }
 }
 ```
@@ -25,9 +29,10 @@ public static class CommandSetupExtensions
 
 Then define the option setup class:
 ```csharp
-public class FileInfoOptionSetup<TCommandOptions> : SingleValueOptionSetup<TCommandOptions, FileInfoOptionParser<TCommandOptions>, FileInfoOptionSetup<TCommandOptions>, FileInfo>
+public class FileInfoOptionSetup<TCommandOptions> : SingleValueOptionSetup<TCommandOptions, FileInfoOptionParser, FileInfoOptionSetup<TCommandOptions>, FileInfo>
+    where TCommandOptions : class
 {
-    public FileInfoOptionSetup(CommandParser<TCommandOptions> commandParser, LambdaExpression propertyExpression) : base(commandParser, propertyExpression)
+    public FileInfoOptionSetup(CommandParser<TCommandOptions> commandParser, FileInfoOptionParser optionParser) : base(commandParser, optionParser)
     {
     }
 }
@@ -37,8 +42,12 @@ public class FileInfoOptionSetup<TCommandOptions> : SingleValueOptionSetup<TComm
 
 Then define the parser for the option:
 ```csharp
-public class FileInfoOptionParser<TCommandOptions> : SingleValueOptionParser<TCommandOptions, FileInfo>
+public class FileInfoOptionParser : SingleValueOptionParser<FileInfo>
 {
+    public FileInfoOptionParser(PropertyInfo targetProperty, String optionName) : base(targetProperty, optionName)
+    {
+    }
+
     protected override Boolean TryParseValue(String optionValue, ParseResult parseResult, out FileInfo resultValue)
     {
         resultValue = new FileInfo(optionValue);
@@ -60,21 +69,37 @@ public class CopyFileOptions
 
 Then setup your option:
 ```csharp
-var parser = new Parser();
+public class Program
+{
+    public static Int32 Main(string[] args)
+    {
+        var parser = new Parser();
 
-var command = parser.Setup
-    .Command<CopyFileOptions>()
-    .Name("copy");
+        var command = parser.Setup
+            .Command<CopyFileOptions>()
+            .Name("copy");
 
-command
-    .Option(a => a.From)
-    .Name("from")
-    .Help("The file to copy.")
-    .IsRequired();
+        command
+            .Option(a => a.From)
+            .Name("from")
+            .Help("The file to copy.")
+            .IsRequired();
 
-command
-    .Option(a => a.To)
-    .Name("to")
-    .Help("The place to copy the file to.")
-    .IsRequired();
+        command
+            .Option(a => a.To)
+            .Name("to")
+            .Help("The place to copy the file to.")
+            .IsRequired();
+
+        var parseResult = parser.Parse(args);
+
+        parseResult.CommandHandler((CopyFileOptions options) =>
+        {
+            File.Copy(options.From.FullName, options.To.FullName);
+            return 0;
+        });
+
+        return parseResult.Handle();
+    }
+}
 ```

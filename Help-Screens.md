@@ -43,7 +43,7 @@ namespace Ping
 
     public class Program
     {
-        public static void Main(string[] args)
+        public static Int32 Main(string[] args)
         {
             var parser = new Parser();
 
@@ -77,13 +77,15 @@ namespace Ping
 
             var parseResult = parser.Parse(args);
 
-            parseResult.Handle(
-                (PingOptions options) =>
+            parseResult.CommandHandler((PingOptions options) =>
                 {
                     var ping = new System.Net.NetworkInformation.Ping();
                     ping.Send(options.Host);
+                    return 0;
                 }
             );
+
+            return parseResult.Handle();
         }
     }
 }
@@ -153,9 +155,9 @@ defaultCommand
     .Option(a => a.LogLevel)
     .Name("verbosity")
     .Help("Controls how much information is logged.")
-    .OptionHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
-    .OptionHelp(LogLevel.Info, "Informational messages will be logged.")
-    .OptionHelp(LogLevel.Warn, "Only warnings will be logged.");
+    .EnumValueHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
+    .EnumValueHelp(LogLevel.Info, "Informational messages will be logged.")
+    .EnumValueHelp(LogLevel.Warn, "Only warnings will be logged.");
 ```
 
 Now we get a much more helpful help screen:
@@ -187,7 +189,7 @@ Prints this help screen.
 
 # Banner
 
-You can set a banner text that will be shown at the begining of each help screen.
+You can set a banner text that will be shown at the beginning of each help screen.
 
 ```csharp
 var parser = new Parser();
@@ -234,7 +236,7 @@ For each option you can set a help text, telling the user what the option does.
 command
     .Option(a => a.Host)
     .Name("host")
-    .Help("The hostname or IP address of the host to ping.")
+    .Help("The hostname or IP address of the host to ping.");
 ```
 
 # Enum Option Help
@@ -246,9 +248,9 @@ command
     .Option(a => a.LogLevel)
     .Name("verbosity")
     .Help("Controls how much information is logged.")
-    .OptionHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
-    .OptionHelp(LogLevel.Info, "Informational messages will be logged.")
-    .OptionHelp(LogLevel.Warn, "Only warnings will be logged.");
+    .EnumValueHelp(LogLevel.Debug, "Information for debugging purposes will be logged.")
+    .EnumValueHelp(LogLevel.Info, "Informational messages will be logged.")
+    .EnumValueHelp(LogLevel.Warn, "Only warnings will be logged.");
 ```
 
 # Error Screen
