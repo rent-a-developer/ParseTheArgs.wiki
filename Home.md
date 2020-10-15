@@ -2,12 +2,9 @@
 * [Command Line Syntax](Command-line-syntax)
 * [Getting Started](Getting-started)
 * [Commands](Commands)
-* [Arguments](Arguments)
-* [Enum Arguments](Enum-arguments)
-* [Multi Value Arguments](Multi-value-arguments)
+* [Options](Options)
+* [Enum Options](Enum-options)
+* [Multi Value Options](Multi-value-options)
 * [Validation](Validation)
 * [Help Screens](Help-screens)
-* [Custom Argument Parser](Custom-argument-parser)
-
-
-T1
+* [Custom Option Parser](Custom-option-parser)
