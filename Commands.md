@@ -10,22 +10,24 @@ If you just need a couple of arguments for your program, you can define the defa
 var parser = new Parser();
 
 var defaultCommand = parser.Setup
-    .DefaultCommand<PingArguments>();
+    .DefaultCommand<PingOptions>();
 
 defaultCommand
-    .Argument(a => a.Host)
+    .Option(a => a.Host)
     .Name("host")
     .IsRequired();
 
 var parseResult = parser.Parse(args);
 
-parseResult.Handle(
-    (PingArguments arguments) =>
+parseResult.CommandHandler((PingOptions options) =>
     {
         var ping = new System.Net.NetworkInformation.Ping();
-        ping.Send(arguments.Host);
+        ping.Send(options.Host);
+        return 0;
     }
 );
+
+return parseResult.Handle();
 ```
 You program can then be called like this:
 ```
@@ -43,58 +45,63 @@ parser.Setup
     .ProgramName("FileTools");
 
 var copyFileCommand = parser.Setup
-    .Command<CopyFileArguments>()
+    .Command<CopyFileOptions>()
     .Name("copy");
 
 copyFileCommand
-    .Argument(a => a.From)
+    .Option(a => a.From)
     .Name("from")
     .IsRequired();
 
 copyFileCommand
-    .Argument(a => a.To)
+    .Option(a => a.To)
     .Name("to")
     .IsRequired();
 
 var moveFileCommand = parser.Setup
-    .Command<MoveFileArguments>()
+    .Command<MoveFileOptions>()
     .Name("move");
 
 moveFileCommand
-    .Argument(a => a.From)
+    .Option(a => a.From)
     .Name("from")
     .IsRequired();
 
 moveFileCommand
-    .Argument(a => a.To)
+    .Option(a => a.To)
     .Name("to")
     .IsRequired();
 
 var deleteFileCommand = parser.Setup
-    .Command<DeleteFileArguments>()
+    .Command<DeleteFileOptions>()
     .Name("delete");
 
 deleteFileCommand
-    .Argument(a => a.File)
+    .Option(a => a.File)
     .Name("file")
     .IsRequired();
 
 var parseResult = parser.Parse(args);
 
-parseResult.Handle(
-    (CopyFileArguments arguments) =>
-    {
-        File.Copy(arguments.From, arguments.To);
-    },
-    (MoveFileArguments arguments) =>
-    {
-        File.Move(arguments.From, arguments.To);
-    },
-    (DeleteFileArguments arguments) =>
-    {
-        File.Delete(arguments.File);
-    }
-);
+parseResult.CommandHandler((CopyFileOptions options) =>
+{
+    File.Copy(options.From, options.To);
+    return 0;
+});
+
+parseResult.CommandHandler((MoveFileOptions options) =>
+{
+    File.Move(options.From, options.To);
+    return 0;
+});
+
+parseResult.CommandHandler((DeleteFileOptions options) =>
+{
+    File.Delete(options.File);
+    return 0;
+});
+
+return parseResult.Handle();
 ```
 Your program can be called like this:
 ```
@@ -110,11 +117,11 @@ _Note: You can use the default command and named commands simultaneously._
 For each command you can define an example usage:
 ```csharp
 var defaultCommand = parser.Setup
-    .DefaultCommand<PingArguments>()
+    .DefaultCommand<PingOptions>()
     .ExampleUsage(@"Ping --host www.google.de --noend --forceV6");
 
 var copyFileCommand = parser.Setup
-    .DefaultCommand<CopyFileArguments>()
+    .DefaultCommand<CopyFileOptions>()
     .ExampleUsage(@"FileTools copy --from C:\cat.txt --to C:\dog.txt");
 ```
 
