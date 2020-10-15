@@ -2,9 +2,9 @@
 
 * [Install NuGet](#install-nuget)
 * [Install the Parser](#install-the-parser)
-* [Define a Class for Your Arguments](#define-a-class-for-your-arguments)
+* [Define a Class for Your Options](#define-a-class-for-your-options)
 * [Basic Setup](#basic-setup)
-* [Setup the Default Command and Your Arguments](#setup-the-default-command-and-your-arguments)
+* [Setup the Default Command and Your Options](#setup-the-default-command-and-your-options)
 * [Parse the Command Line and Run Your Code](#parse-the-command-line-and-run-your-code)
 
 # Install NuGet
@@ -14,7 +14,7 @@ First make sure you have [NuGet installed](http://docs.nuget.org/docs/start-here
 Install the [ParseTheArgs](https://www.nuget.org/packages/ParseTheArgs/) NuGet package from the package manager console:
 >PM> Install-Package [ParseTheArgs](https://www.nuget.org/packages/ParseTheArgs/)
 
-# Define a Class for Your Arguments
+# Define a Class for Your Options
 ```csharp
 using System;
 
@@ -40,7 +40,7 @@ namespace Ping
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static Int32 Main(string[] args)
         {
             var parser = new Parser();
 
@@ -52,7 +52,7 @@ namespace Ping
 }
 ```
 
-# Setup the Default Command and Your Arguments
+# Setup the Default Command and Your Options
 ```csharp
 using ParseTheArgs;
 
@@ -60,7 +60,7 @@ namespace Ping
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static Int32 Main(string[] args)
         {
             var parser = new Parser();
 
@@ -71,30 +71,30 @@ namespace Ping
             var defaultCommand = parser.Setup
                 .DefaultCommand<PingArguments>()
                 .ExampleUsage(@"Ping --host www.google.de --noend --forceV6");
-    
+
             defaultCommand
-                .Argument(a => a.Host)
+                .Option(a => a.Host)
                 .Name("host")
                 .Help("The hostname or IP address of the host to ping.")
                 .IsRequired();
 
             defaultCommand
-                .Argument(a => a.ResolveAddressToHost)
+                .Option(a => a.ResolveAddressToHost)
                 .Name("resolve")
                 .Help("Resolve IP addresses to host names.");
 
             defaultCommand
-                .Argument(a => a.PingEndless)
+                .Option(a => a.PingEndless)
                 .Name("noend")
                 .Help("Ping the specified host until stopped.");
 
             defaultCommand
-                .Argument(a => a.ForceIPV4)
+                .Option(a => a.ForceIPV4)
                 .Name("forceV4")
                 .Help("Force using IPv4");
 
             defaultCommand
-                .Argument(a => a.ForceIPV6)
+                .Option(a => a.ForceIPV6)
                 .Name("forceV6")
                 .Help("Force using IPv6");
         }
@@ -110,7 +110,7 @@ namespace Ping
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static Int32 Main(string[] args)
         {
             var parser = new Parser();
 
@@ -121,42 +121,44 @@ namespace Ping
             var defaultCommand = parser.Setup
                 .DefaultCommand<PingArguments>()
                 .ExampleUsage(@"Ping --host www.google.de --noend --forceV6");
-    
+
             defaultCommand
-                .Argument(a => a.Host)
+                .Option(a => a.Host)
                 .Name("host")
                 .Help("The hostname or IP address of the host to ping.")
                 .IsRequired();
 
             defaultCommand
-                .Argument(a => a.ResolveAddressToHost)
+                .Option(a => a.ResolveAddressToHost)
                 .Name("resolve")
                 .Help("Resolve IP addresses to host names.");
 
             defaultCommand
-                .Argument(a => a.PingEndless)
+                .Option(a => a.PingEndless)
                 .Name("noend")
                 .Help("Ping the specified host until stopped.");
 
             defaultCommand
-                .Argument(a => a.ForceIPV4)
+                .Option(a => a.ForceIPV4)
                 .Name("forceV4")
                 .Help("Force using IPv4");
 
             defaultCommand
-                .Argument(a => a.ForceIPV6)
+                .Option(a => a.ForceIPV6)
                 .Name("forceV6")
                 .Help("Force using IPv6");
 
             var parseResult = parser.Parse(args);
 
-            parseResult.Handle(
-                (PingArguments arguments) =>
+            parseResult.CommandHandler((PingArguments arguments) =>
                 {
                     var ping = new System.Net.NetworkInformation.Ping();
                     ping.Send(arguments.Host);
+                    return 0;
                 }
             );
+
+            return parseResult.Handle();
         }
     }
 }
